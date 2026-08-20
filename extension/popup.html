@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ticket Assignment — Settings</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 320px;
+      background: #1e1e2e;
+      color: #cdd6f4;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      font-size: 13px;
+      padding: 16px;
+    }
+
+    h1 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #cba6f7;
+      letter-spacing: .5px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      color: #6c7086;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      background: #313244;
+      color: #cdd6f4;
+      border: 1px solid #45475a;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    input[type="text"]:focus { outline: 2px solid #cba6f7; outline-offset: 1px; }
+
+    .hint {
+      font-size: 11px;
+      color: #585b70;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .btn-row { display: flex; gap: 8px; margin-top: 4px; }
+
+    button {
+      flex: 1;
+      padding: 8px;
+      border-radius: 8px;
+      border: none;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #save-btn {
+      background: #cba6f7;
+      color: #1e1e2e;
+    }
+    #save-btn:hover { background: #d4b8ff; }
+
+    #test-btn {
+      background: #313244;
+      color: #cdd6f4;
+      border: 1px solid #45475a;
+    }
+    #test-btn:hover { background: #45475a; }
+
+    #status {
+      margin-top: 12px;
+      font-size: 12px;
+      min-height: 18px;
+      border-radius: 6px;
+      padding: 6px 10px;
+      display: none;
+    }
+    #status.ok  { background: #1e3a2e; color: #a6e3a1; display: block; }
+    #status.err { background: #3c1f28; color: #f38ba8; display: block; }
+  </style>
+</head>
+<body>
+  <h1>🎫 Ticket Assignment</h1>
+
+  <label for="api-url">API Server URL</label>
+  <input type="text" id="api-url" placeholder="http://192.168.1.100:8700">
+  <p class="hint">
+    Enter the address of the shared backend server running <code>run.bat</code> in the
+    <code>backend/</code> folder. Include the port (default 8700).
+  </p>
+
+  <div class="btn-row">
+    <button id="test-btn">Test</button>
+    <button id="save-btn">Save</button>
+  </div>
+
+  <div id="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Ticket Assignment",
+  "version": "1.0.0",
+  "description": "Round-robin ticket assignment overlay for ServiceNow",
+
+  "permissions": ["storage"],
+  "host_permissions": ["<all_urls>"],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Ticket Assignment Settings"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["https://*.service-now.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
